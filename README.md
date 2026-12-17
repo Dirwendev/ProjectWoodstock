@@ -12,7 +12,7 @@ dropdown jenis kayu yang bisa dicari, serta hitung volume otomatis.
 ## Cara menjalankan
 
 1. Nyalakan MySQL, lalu buat database bernama `db_kayu` di phpMyAdmin.
-2. Impor file `db_kayu.sql` ke database itu. Tanpa file tersebut, tabel dan data contoh
+2. Impor file `db_kayu.sql` (di dalam ZIP, di luar folder `perhutani`) ke database itu. Tanpa file tersebut, tabel dan data contoh
    dapat dibuat dengan `php artisan migrate --seed` setelah langkah 3.
 3. Buka terminal di folder project, lalu jalankan:
 
