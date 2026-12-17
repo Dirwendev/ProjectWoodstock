@@ -11,4 +11,10 @@ class Kayu extends Model
     public $timestamps = false;
 
     protected $fillable = ['jeniskayu', 'medilin', 'panjang', 'volume'];
+
+    /** Volume (m³) = π/4 × d² × panjang, dengan d dari cm ke meter. */
+    public static function hitungVolume(float $medilin, float $panjang): float
+    {
+        return round(pi() / 4 * ($medilin / 100) ** 2 * $panjang, 6);
+    }
 }

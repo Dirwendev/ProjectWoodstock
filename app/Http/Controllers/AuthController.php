@@ -86,6 +86,7 @@ class AuthController extends Controller
 
     private function rapikanEmail(Request $request): void
     {
+        $this->buangArray($request);
         if (is_string($request->input('email'))) {
             $request->merge(['email' => Str::lower(trim($request->input('email')))]);
         }

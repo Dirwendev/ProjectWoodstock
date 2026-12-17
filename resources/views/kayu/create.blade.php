@@ -16,15 +16,15 @@
         </tr>
         <tr>
             <td>Diameter pangkal (cm)</td><td>:</td>
-            <td><input type="number" name="diameter_pangkal" value="{{ old('diameter_pangkal') }}" step="0.01" min="0.01" required></td>
+            <td><input type="number" name="diameter_pangkal" value="{{ old('diameter_pangkal') }}" step="0.01" min="1" max="300" required></td>
         </tr>
         <tr>
             <td>Diameter ujung (cm)</td><td>:</td>
-            <td><input type="number" name="diameter_ujung" value="{{ old('diameter_ujung') }}" step="0.01" min="0.01" required></td>
+            <td><input type="number" name="diameter_ujung" value="{{ old('diameter_ujung') }}" step="0.01" min="1" max="300" required></td>
         </tr>
         <tr>
             <td>Panjang (m)</td><td>:</td>
-            <td><input type="number" name="panjang" value="{{ old('panjang') }}" step="0.01" min="0.01" required></td>
+            <td><input type="number" name="panjang" value="{{ old('panjang') }}" step="0.01" min="0.1" max="50" required></td>
         </tr>
     </table>
     @foreach ($errors->all() as $error)

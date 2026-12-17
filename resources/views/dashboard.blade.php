@@ -15,9 +15,9 @@
     .ringkasan { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
     .ringkasan span { display: block; color: #4b5563; font-size: .9rem; }
     .ringkasan b { font-size: 1.7rem; }
-    .batang { display: grid; grid-template-columns: minmax(80px, 120px) 1fr; gap: 12px; align-items: center; padding: 7px 4px; border-radius: 6px; }
+    .batang { display: grid; grid-template-columns: minmax(80px, 120px) 1fr 64px; gap: 10px; align-items: center; padding: 7px 4px; border-radius: 6px; }
     .batang:hover { background: #f3f4f6; }
-    .batang .jalur { display: flex; align-items: center; gap: 8px; border-left: 1px solid #9ca3af; }
+    .batang .jalur { border-left: 1px solid #9ca3af; }
     .batang .isi { height: 20px; min-width: 2px; background: #2d6a45; border-radius: 0 4px 4px 0; }
     .batang .nilai { white-space: nowrap; font-size: .9rem; font-variant-numeric: tabular-nums; }
     .gulir { overflow-x: auto; }
@@ -48,10 +48,9 @@
                 <div class="batang" title="{{ $j->jeniskayu }}: {{ $angka($j->volume, 6) }} m³ dari {{ $angka($j->batang) }} batang">
                     <div>{{ $j->jeniskayu }}</div>
                     <div class="jalur">
-                        {{-- Maksimal 75% supaya angkanya selalu muat di kanan batang. --}}
-                        <div class="isi" style="width: {{ $terbesar > 0 ? round($j->volume / $terbesar * 75, 2) : 0 }}%"></div>
-                        <span class="nilai">{{ $angka($j->volume, 4) }}</span>
+                        <div class="isi" style="width: {{ $terbesar > 0 ? round($j->volume / $terbesar * 100, 2) : 0 }}%"></div>
                     </div>
+                    <span class="nilai">{{ $angka($j->volume, 4) }}</span>
                 </div>
             @endforeach
         </section>

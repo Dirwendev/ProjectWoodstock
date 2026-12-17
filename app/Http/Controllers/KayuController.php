@@ -9,9 +9,21 @@ use Illuminate\Validation\Rule;
 
 class KayuController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('kayu.index', ['kayu' => Kayu::orderBy('id_kayu')->get()]);
+        // Jenis yang tidak ada di daftar diabaikan.
+        $jenis = in_array($request->query('jenis'), config('kayu.jenis'), true) ? $request->query('jenis') : null;
+
+        $kayu = Kayu::when($jenis, fn ($q) => $q->where('jeniskayu', $jenis))
+            ->orderByDesc('id_kayu')
+            ->paginate(25)
+            ->withQueryString();
+
+        if ($kayu->currentPage() > $kayu->lastPage()) {
+            return redirect($kayu->url($kayu->lastPage()));
+        }
+
+        return view('kayu.index', ['kayu' => $kayu, 'jenis' => $jenis]);
     }
 
     public function create()
@@ -23,7 +35,7 @@ class KayuController extends Controller
     {
         Kayu::create($this->payload($request));
 
-        return redirect()->route('kayu.index');
+        return redirect()->route('kayu.index')->with('pesan', 'Data kayu tersimpan.');
     }
 
     public function edit(Kayu $kayu)
@@ -35,14 +47,14 @@ class KayuController extends Controller
     {
         $kayu->update($this->payload($request));
 
-        return redirect()->route('kayu.index');
+        return redirect()->route('kayu.index')->with('pesan', 'Perubahan tersimpan.');
     }
 
     public function destroy(Kayu $kayu): RedirectResponse
     {
         $kayu->delete();
 
-        return redirect()->route('kayu.index');
+        return redirect()->route('kayu.index')->with('pesan', 'Data kayu dihapus.');
     }
 
     /**
@@ -51,24 +63,34 @@ class KayuController extends Controller
      */
     private function payload(Request $request): array
     {
+        $this->buangArray($request);
         $data = $request->validate([
             'jeniskayu' => ['required', Rule::in(config('kayu.jenis'))],
-            'diameter_pangkal' => ['required', 'numeric', 'gt:0'],
-            'diameter_ujung' => ['required', 'numeric', 'gt:0'],
-            'panjang' => ['required', 'numeric', 'gt:0'],
+            'diameter_pangkal' => ['required', 'numeric', 'decimal:0,2', 'between:1,300'],
+            'diameter_ujung' => ['required', 'numeric', 'decimal:0,2', 'between:1,300'],
+            'panjang' => ['required', 'numeric', 'decimal:0,2', 'between:0.1,50'],
         ], [
             'jeniskayu.required' => 'Jenis kayu wajib dipilih.',
             'jeniskayu.in' => 'Pilih jenis kayu dari daftar.',
+            'required' => ':attribute wajib diisi.',
+            'numeric' => ':attribute harus berupa angka.',
+            'decimal' => ':attribute maksimal 2 angka di belakang koma.',
+            'between' => ':attribute harus antara :min dan :max.',
+        ], [
+            'diameter_pangkal' => 'Diameter pangkal (cm)',
+            'diameter_ujung' => 'Diameter ujung (cm)',
+            'panjang' => 'Panjang (m)',
         ]);
 
-        $medilin = ((float) $data['diameter_pangkal'] + (float) $data['diameter_ujung']) / 2;
-        $volume = (pi() / 4) * (($medilin / 100) ** 2) * (float) $data['panjang'];
+        // Dibulatkan dulu agar volume cocok dengan angka yang tersimpan.
+        $medilin = round(((float) $data['diameter_pangkal'] + (float) $data['diameter_ujung']) / 2, 2);
+        $panjang = (float) $data['panjang'];
 
         return [
             'jeniskayu' => $data['jeniskayu'],
             'medilin' => $medilin,
-            'panjang' => $data['panjang'],
-            'volume' => $volume,
+            'panjang' => $panjang,
+            'volume' => Kayu::hitungVolume($medilin, $panjang),
         ];
     }
 }
