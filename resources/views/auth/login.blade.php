@@ -18,6 +18,7 @@
         <input type="password" name="password" autocomplete="current-password" required>
     </label>
     <button class="btn btn-primary">Masuk</button>
+    <p><a href="{{ route('password.request') }}">Lupa kata sandi?</a></p>
     <p>Belum punya akun? <a href="{{ route('daftar') }}">Daftar</a></p>
 </form>
 @endsection

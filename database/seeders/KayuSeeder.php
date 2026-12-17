@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Kayu;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * Data contoh untuk uji coba, bukan hasil pengukuran lapangan.
@@ -39,5 +40,6 @@ class KayuSeeder extends Seeder
         foreach (array_chunk($baris, 200) as $potongan) {
             Kayu::insert($potongan);
         }
+        Cache::forget(Kayu::REKAP); // insert() tidak memicu event model
     }
 }

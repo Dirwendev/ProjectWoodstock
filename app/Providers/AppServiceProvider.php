@@ -14,6 +14,7 @@ class AppServiceProvider extends ServiceProvider
         // Batas per menit untuk menahan bot: akun massal, tebak sandi, dan banjir data.
         $this->batasi('daftar', 5, fn (Request $r) => $r->ip());
         $this->batasi('login', 20, fn (Request $r) => $r->ip());
+        $this->batasi('lupa-sandi', 5, fn (Request $r) => $r->ip());
         $this->batasi('ubah-data', 60, fn (Request $r) => $r->user()?->id ?? $r->ip());
     }
 
