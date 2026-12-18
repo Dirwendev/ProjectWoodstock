@@ -1,0 +1,4 @@
+// Versi dipilih agar cocok dengan Android Studio Dolphin (2021.3) + JDK 11
+plugins {
+    id 'com.android.application' version '7.3.1' apply false
+}

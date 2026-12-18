@@ -9,6 +9,8 @@ use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
+    private const PESAN_BATAS = 'Terlalu banyak permintaan. Tunggu 1 menit lalu coba lagi.';
+
     public function boot(): void
     {
         // Batas per menit untuk menahan bot: akun massal, tebak sandi, dan banjir data.
@@ -22,8 +24,10 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for($nama, fn (Request $request) => Limit::perMinute($maksimal)
             ->by($kunci($request))
-            ->response(fn (Request $request) => back()
-                ->withInput($request->except(['password', 'password_confirmation']))
-                ->withErrors(['batas' => 'Terlalu banyak permintaan. Tunggu 1 menit lalu coba lagi.'])));
+            ->response(fn (Request $request) => $request->is('api/*')
+                ? response()->json(['message' => self::PESAN_BATAS], 429)
+                : back()
+                    ->withInput($request->except(['password', 'password_confirmation']))
+                    ->withErrors(['batas' => self::PESAN_BATAS])));
     }
 }

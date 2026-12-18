@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical">
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar" style="@style/Toolbar.Perhutani"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/kembali" app:navigationIcon="@drawable/ic_kembali" />
+    <ScrollView
+        android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilJenis" style="@style/InputPilihan"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/jenis">
+                <AutoCompleteTextView
+                    android:id="@+id/etJenis"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:completionThreshold="1" android:imeOptions="actionNext"
+                    android:inputType="text|textNoSuggestions" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPangkal" style="@style/Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/pangkal">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPangkal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" android:digits="0123456789.," android:maxLength="9" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilUjung" style="@style/Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/ujung">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etUjung"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" android:digits="0123456789.," android:maxLength="9" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPanjang" style="@style/Input"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="@string/panjang">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etPanjang"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" android:digits="0123456789.," android:maxLength="9" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView
+                android:id="@+id/tvInfo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="@string/info_medilin"
+                android:textColor="@color/teks_redup" android:textSize="13sp" android:visibility="gone" />
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Kartu"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" app:cardBackgroundColor="@color/primer_muda">
+                <TextView
+                    android:id="@+id/tvPerkiraan"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:lineSpacingExtra="4dp" android:padding="16dp"
+                    android:text="@string/perkiraan_kosong"
+                    android:textColor="@color/primer_gelap" android:textSize="16sp" />
+            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:id="@+id/tvPesan"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:accessibilityLiveRegion="polite"
+                android:textColor="@color/merah" android:textSize="14sp" android:visibility="gone" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSimpan"
+                android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="16dp" android:text="@string/simpan" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -48,7 +48,8 @@ class LupaSandiController extends Controller
             $user->setRememberToken(Str::random(60));
             $user->save();
 
-            // Keluarkan akun ini dari semua perangkat yang masih login.
+            // Keluarkan akun ini dari semua perangkat yang masih login, termasuk aplikasi Android.
+            $user->tokens()->delete();
             if (config('session.driver') === 'database') {
                 DB::connection(config('session.connection'))->table(config('session.table'))
                     ->where('user_id', $user->id)->delete();

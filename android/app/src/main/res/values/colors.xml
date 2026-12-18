@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Warna mengikuti tampilan web. -->
+<resources>
+    <color name="primer">#2D6A45</color>
+    <color name="primer_gelap">#1F3727</color>
+    <color name="primer_muda">#E3EFD9</color>
+    <color name="merah">#B3261E</color>
+    <color name="latar">#F4F7F2</color>
+    <color name="teks">#1F2937</color>
+    <color name="teks_redup">#4B5563</color>
+    <color name="garis">#DDE3DA</color>
+</resources>
